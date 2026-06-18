@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OT Tracker" />
+  <title>OT Tracker</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.10.0/umd/Recharts.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f172a; }
+    input[type=range] { accent-color: #f97316; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+import { jsxDEV as _jsxDEV } from "react/jsx-dev-runtime";
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+var _React = React,
+  useState = _React.useState,
+  useEffect = _React.useEffect,
+  useMemo = _React.useMemo;
+var _Recharts = Recharts,
+  BarChart = _Recharts.BarChart,
+  Bar = _Recharts.Bar,
+  XAxis = _Recharts.XAxis,
+  YAxis = _Recharts.YAxis,
+  Tooltip = _Recharts.Tooltip,
+  ResponsiveContainer = _Recharts.ResponsiveContainer;
+var BASE_RATE = 48.87;
+var T1_5 = BASE_RATE * 1.5;
+var T2 = BASE_RATE * 2;
+var OT_THRESHOLD = 8.5;
+var NORMAL_HOURS = 8;
+function isWeekend(d) {
+  var day = d.getDay();
+  return day === 0 || day === 6;
+}
+function getFY(d) {
+  var m = d.getMonth() + 1;
+  return m >= 7 ? d.getFullYear() + 1 : d.getFullYear();
+}
+function calcOTPay(otH, weekend) {
+  if (weekend) return Math.min(otH, 2) * T1_5 + Math.max(0, otH - 2) * T2;
+  return Math.min(otH, 2) * T1_5 + Math.max(0, Math.min(otH - 2, 2)) * T2;
+}
+function makeVisit(a, b) {
+  var arr = new Date(new Date(a).getTime() + 15 * 60 * 1000); // +15min offset for geofence
+  var dep = new Date(b);
+  var dur = (dep - arr) / 3600000;
+  if (dur < 0.5 || dur > 20) return null;
+  var weekend = isWeekend(arr);
+  var isOT = weekend ? true : dur > OT_THRESHOLD;
+  var otH = isOT ? 4.25 : 0; // 4hrs OT + 15min handover at shift start
+  var h = arr.getHours();
+  return {
+    arrival: arr,
+    departure: dep,
+    dur: dur,
+    isOT: isOT,
+    otH: otH,
+    otPay: calcOTPay(otH, weekend),
+    weekend: weekend,
+    shift: weekend ? "Weekend" : h >= 5 && h < 11 ? "Day (7–3)" : "Arvo (3–12)",
+    month: arr.toLocaleString("en-AU", {
+      month: "short",
+      year: "numeric"
+    }),
+    ym: "".concat(arr.getFullYear(), "-").concat(String(arr.getMonth() + 1).padStart(2, "0")),
+    fy: getFY(arr)
+  };
+}
+
+// All historical pairs up to 18 Jun 2026
+var BASE_PAIRS = [["2025-01-07T06:32:00+1100", "2025-01-07T15:19:00+1100"], ["2025-01-08T06:37:00+1100", "2025-01-08T15:29:00+1100"], ["2025-01-10T06:25:00+1100", "2025-01-10T19:04:00+1100"], ["2025-01-28T10:51:00+1100", "2025-01-28T23:03:00+1100"], ["2025-01-29T10:45:00+1100", "2025-01-29T23:04:00+1100"], ["2025-01-30T08:41:00+1100", "2025-01-30T21:14:00+1100"], ["2025-01-31T08:48:00+1100", "2025-01-31T21:05:00+1100"], ["2025-02-03T06:20:00+1100", "2025-02-03T19:01:00+1100"], ["2025-02-04T06:27:00+1100", "2025-02-04T19:05:00+1100"], ["2025-02-05T06:30:00+1100", "2025-02-05T18:57:00+1100"], ["2025-02-06T06:28:00+1100", "2025-02-06T19:01:00+1100"], ["2025-02-07T06:36:00+1100", "2025-02-07T18:53:00+1100"], ["2025-02-10T08:45:00+1100", "2025-02-10T20:59:00+1100"], ["2025-02-11T14:28:00+1100", "2025-02-11T23:02:00+1100"], ["2025-02-12T08:48:00+1100", "2025-02-12T21:00:00+1100"], ["2025-02-13T09:53:00+1100", "2025-02-13T22:10:00+1100"], ["2025-02-14T14:29:00+1100", "2025-02-14T21:12:00+1100"], ["2025-02-17T06:32:00+1100", "2025-02-17T15:11:00+1100"], ["2025-02-18T06:33:00+1100", "2025-02-18T15:11:00+1100"], ["2025-02-20T06:29:00+1100", "2025-02-20T18:58:00+1100"], ["2025-02-21T06:34:00+1100", "2025-02-21T15:06:00+1100"], ["2025-02-24T10:51:00+1100", "2025-02-24T22:56:00+1100"], ["2025-02-25T11:20:00+1100", "2025-02-25T23:00:00+1100"], ["2025-02-26T08:42:00+1100", "2025-02-26T21:00:00+1100"], ["2025-02-27T08:49:00+1100", "2025-02-27T21:03:00+1100"], ["2025-02-28T08:47:00+1100", "2025-02-28T21:17:00+1100"], ["2025-03-03T06:27:00+1100", "2025-03-03T15:01:00+1100"], ["2025-03-04T06:30:00+1100", "2025-03-04T15:05:00+1100"], ["2025-03-05T06:31:00+1100", "2025-03-05T17:06:00+1100"], ["2025-03-06T06:39:00+1100", "2025-03-06T15:16:00+1100"], ["2025-03-11T10:54:00+1100", "2025-03-11T22:59:00+1100"], ["2025-03-12T14:26:00+1100", "2025-03-12T23:03:00+1100"], ["2025-03-13T08:43:00+1100", "2025-03-13T20:58:00+1100"], ["2025-03-14T08:51:00+1100", "2025-03-14T20:59:00+1100"], ["2025-03-18T06:41:00+1100", "2025-03-18T15:03:00+1100"], ["2025-03-19T06:34:00+1100", "2025-03-19T15:11:00+1100"], ["2025-03-20T06:32:00+1100", "2025-03-20T19:04:00+1100"], ["2025-03-21T06:25:00+1100", "2025-03-21T18:57:00+1100"], ["2025-03-24T08:40:00+1100", "2025-03-24T21:04:00+1100"], ["2025-03-25T08:50:00+1100", "2025-03-25T21:04:00+1100"], ["2025-03-26T08:46:00+1100", "2025-03-26T21:12:00+1100"], ["2025-03-27T08:49:00+1100", "2025-03-27T20:58:00+1100"], ["2025-03-28T08:54:00+1100", "2025-03-28T17:05:00+1100"], ["2025-03-29T05:54:00+1100", "2025-03-29T19:08:00+1100"], ["2025-04-01T06:32:00+1100", "2025-04-01T15:02:00+1100"], ["2025-04-02T06:31:00+1100", "2025-04-02T15:02:00+1100"], ["2025-04-03T06:33:00+1100", "2025-04-03T19:05:00+1100"], ["2025-04-04T06:35:00+1100", "2025-04-04T15:08:00+1100"], ["2025-04-07T14:33:00+1000", "2025-04-07T23:13:00+1000"], ["2025-04-08T14:25:00+1000", "2025-04-08T22:59:00+1000"], ["2025-04-09T08:45:00+1000", "2025-04-09T21:00:00+1000"], ["2025-04-10T08:55:00+1000", "2025-04-10T21:04:00+1000"], ["2025-04-11T08:52:00+1000", "2025-04-11T21:05:00+1000"], ["2025-04-14T06:34:00+1000", "2025-04-14T18:58:00+1000"], ["2025-04-15T06:38:00+1000", "2025-04-15T15:22:00+1000"], ["2025-04-16T06:33:00+1000", "2025-04-16T18:59:00+1000"], ["2025-04-17T06:33:00+1000", "2025-04-17T15:11:00+1000"], ["2025-04-28T06:35:00+1000", "2025-04-28T15:08:00+1000"], ["2025-04-29T06:39:00+1000", "2025-04-29T15:09:00+1000"], ["2025-04-30T06:28:00+1000", "2025-04-30T15:07:00+1000"], ["2025-05-01T06:40:00+1000", "2025-05-01T14:59:00+1000"], ["2025-05-02T06:43:00+1000", "2025-05-02T19:09:00+1000"], ["2025-05-05T08:47:00+1000", "2025-05-05T21:04:00+1000"], ["2025-05-06T08:47:00+1000", "2025-05-06T20:58:00+1000"], ["2025-05-07T14:30:00+1000", "2025-05-07T23:02:00+1000"], ["2025-05-08T08:49:00+1000", "2025-05-08T21:00:00+1000"], ["2025-05-09T14:35:00+1000", "2025-05-09T20:27:00+1000"], ["2025-05-12T06:36:00+1000", "2025-05-12T15:05:00+1000"], ["2025-05-13T06:36:00+1000", "2025-05-13T15:01:00+1000"], ["2025-05-14T06:41:00+1000", "2025-05-14T18:57:00+1000"], ["2025-05-15T06:38:00+1000", "2025-05-15T15:25:00+1000"], ["2025-05-16T06:28:00+1000", "2025-05-16T18:58:00+1000"], ["2025-05-19T14:30:00+1000", "2025-05-19T23:00:00+1000"], ["2025-05-20T14:37:00+1000", "2025-05-20T22:56:00+1000"], ["2025-05-21T08:47:00+1000", "2025-05-21T20:55:00+1000"], ["2025-05-22T08:47:00+1000", "2025-05-22T20:58:00+1000"], ["2025-05-23T06:46:00+1000", "2025-05-23T15:02:00+1000"], ["2025-05-27T06:32:00+1000", "2025-05-27T15:18:00+1000"], ["2025-05-28T06:32:00+1000", "2025-05-28T15:07:00+1000"], ["2025-05-29T06:37:00+1000", "2025-05-29T18:56:00+1000"], ["2025-05-30T06:34:00+1000", "2025-05-30T19:00:00+1000"], ["2025-06-02T14:26:00+1000", "2025-06-02T22:55:00+1000"], ["2025-06-03T14:14:00+1000", "2025-06-03T23:03:00+1000"], ["2025-06-04T08:51:00+1000", "2025-06-04T21:02:00+1000"], ["2025-06-05T08:54:00+1000", "2025-06-05T21:10:00+1000"], ["2025-06-11T06:31:00+1000", "2025-06-11T15:15:00+1000"], ["2025-06-12T06:36:00+1000", "2025-06-12T15:17:00+1000"], ["2025-06-13T06:32:00+1000", "2025-06-13T15:39:00+1000"], ["2025-06-17T10:52:00+1000", "2025-06-17T23:12:00+1000"], ["2025-06-18T09:45:00+1000", "2025-06-18T22:06:00+1000"], ["2025-06-19T08:55:00+1000", "2025-06-19T21:06:00+1000"], ["2025-06-20T14:31:00+1000", "2025-06-20T21:36:00+1000"], ["2025-06-23T06:29:00+1000", "2025-06-23T19:00:00+1000"], ["2025-06-24T06:37:00+1000", "2025-06-24T19:00:00+1000"], ["2025-06-25T06:36:00+1000", "2025-06-25T15:10:00+1000"], ["2025-06-26T06:39:00+1000", "2025-06-26T15:13:00+1000"], ["2025-06-27T06:42:00+1000", "2025-06-27T14:58:00+1000"], ["2025-06-30T08:48:00+1000", "2025-06-30T20:56:00+1000"], ["2025-07-01T08:54:00+1000", "2025-07-01T21:01:00+1000"], ["2025-07-02T14:24:00+1000", "2025-07-02T22:58:00+1000"], ["2025-07-03T08:52:00+1000", "2025-07-03T20:56:00+1000"], ["2025-07-04T08:47:00+1000", "2025-07-04T21:00:00+1000"], ["2025-07-07T06:39:00+1000", "2025-07-07T15:10:00+1000"], ["2025-07-08T06:26:00+1000", "2025-07-08T14:58:00+1000"], ["2025-07-09T06:28:00+1000", "2025-07-09T15:05:00+1000"], ["2025-07-10T06:35:00+1000", "2025-07-10T15:08:00+1000"], ["2025-07-11T06:37:00+1000", "2025-07-11T15:00:00+1000"], ["2025-07-14T12:51:00+1000", "2025-07-14T22:59:00+1000"], ["2025-07-15T14:34:00+1000", "2025-07-15T23:01:00+1000"], ["2025-07-16T14:22:00+1000", "2025-07-16T23:03:00+1000"], ["2025-07-17T14:36:00+1000", "2025-07-17T23:01:00+1000"], ["2025-07-18T14:34:00+1000", "2025-07-18T21:13:00+1000"], ["2025-07-23T06:22:00+1000", "2025-07-23T15:04:00+1000"], ["2025-07-24T06:44:00+1000", "2025-07-24T15:12:00+1000"], ["2025-07-28T14:30:00+1000", "2025-07-28T23:00:00+1000"], ["2025-07-29T14:27:00+1000", "2025-07-29T22:57:00+1000"], ["2025-07-30T08:50:00+1000", "2025-07-30T20:57:00+1000"], ["2025-07-31T14:26:00+1000", "2025-07-31T22:59:00+1000"], ["2025-08-01T08:51:00+1000", "2025-08-01T20:59:00+1000"], ["2025-08-03T12:52:00+1000", "2025-08-03T17:00:00+1000"], ["2025-08-04T06:31:00+1000", "2025-08-04T14:59:00+1000"], ["2025-08-05T06:36:00+1000", "2025-08-05T15:25:00+1000"], ["2025-08-06T06:38:00+1000", "2025-08-06T18:58:00+1000"], ["2025-08-12T14:36:00+1000", "2025-08-12T22:59:00+1000"], ["2025-08-13T14:38:00+1000", "2025-08-13T23:06:00+1000"], ["2025-08-14T14:40:00+1000", "2025-08-14T22:57:00+1000"], ["2025-08-15T14:33:00+1000", "2025-08-15T19:04:00+1000"], ["2025-08-18T07:16:00+1000", "2025-08-18T19:19:00+1000"], ["2025-08-19T06:37:00+1000", "2025-08-19T15:06:00+1000"], ["2025-08-20T06:22:00+1000", "2025-08-20T15:08:00+1000"], ["2025-08-21T06:34:00+1000", "2025-08-21T15:00:00+1000"], ["2025-08-22T06:31:00+1000", "2025-08-22T15:02:00+1000"], ["2025-08-25T14:35:00+1000", "2025-08-25T23:05:00+1000"], ["2025-08-26T11:28:00+1000", "2025-08-26T23:07:00+1000"], ["2025-08-27T10:55:00+1000", "2025-08-27T23:01:00+1000"], ["2025-08-28T14:33:00+1000", "2025-08-28T22:58:00+1000"], ["2025-08-29T14:34:00+1000", "2025-08-29T20:57:00+1000"], ["2025-09-01T06:29:00+1000", "2025-09-01T15:07:00+1000"], ["2025-09-02T06:51:00+1000", "2025-09-02T15:08:00+1000"], ["2025-09-03T06:30:00+1000", "2025-09-03T14:56:00+1000"], ["2025-09-04T06:32:00+1000", "2025-09-04T15:29:00+1000"], ["2025-09-05T06:35:00+1000", "2025-09-05T14:05:00+1000"], ["2025-09-08T14:31:00+1000", "2025-09-08T22:59:00+1000"], ["2025-09-09T14:41:00+1000", "2025-09-09T22:59:00+1000"], ["2025-09-10T14:30:00+1000", "2025-09-10T23:00:00+1000"], ["2025-09-11T14:30:00+1000", "2025-09-11T23:08:00+1000"], ["2025-09-12T14:32:00+1000", "2025-09-12T21:11:00+1000"], ["2025-09-15T06:35:00+1000", "2025-09-15T15:16:00+1000"], ["2025-09-16T06:38:00+1000", "2025-09-16T15:17:00+1000"], ["2025-09-17T06:35:00+1000", "2025-09-17T15:10:00+1000"], ["2025-09-18T06:28:00+1000", "2025-09-18T19:01:00+1000"], ["2025-09-19T06:27:00+1000", "2025-09-19T15:04:00+1000"], ["2025-09-22T08:43:00+1000", "2025-09-22T20:58:00+1000"], ["2025-09-23T14:27:00+1000", "2025-09-23T23:08:00+1000"], ["2025-09-24T14:33:00+1000", "2025-09-24T23:05:00+1000"], ["2025-09-30T06:41:00+1000", "2025-09-30T15:19:00+1000"], ["2025-10-01T06:31:00+1000", "2025-10-01T15:09:00+1000"], ["2025-10-02T06:27:00+1000", "2025-10-02T18:59:00+1000"], ["2025-10-09T08:49:00+1100", "2025-10-09T21:13:00+1100"], ["2025-10-10T14:18:00+1100", "2025-10-10T21:45:00+1100"], ["2025-10-13T06:35:00+1100", "2025-10-13T18:56:00+1100"], ["2025-10-14T06:41:00+1100", "2025-10-14T14:20:00+1100"], ["2025-10-15T06:30:00+1100", "2025-10-15T19:01:00+1100"], ["2025-10-16T06:23:00+1100", "2025-10-16T18:56:00+1100"], ["2025-10-17T06:29:00+1100", "2025-10-17T19:10:00+1100"], ["2025-10-21T14:43:00+1100", "2025-10-21T23:00:00+1100"], ["2025-10-22T08:24:00+1100", "2025-10-22T21:00:00+1100"], ["2025-10-23T08:45:00+1100", "2025-10-23T21:02:00+1100"], ["2025-10-24T08:46:00+1100", "2025-10-24T20:59:00+1100"], ["2025-10-29T06:28:00+1100", "2025-10-29T15:22:00+1100"], ["2025-10-30T06:32:00+1100", "2025-10-30T15:07:00+1100"], ["2025-10-31T06:25:00+1100", "2025-10-31T15:19:00+1100"], ["2025-11-03T09:49:00+1100", "2025-11-03T21:56:00+1100"], ["2025-11-04T14:35:00+1100", "2025-11-04T23:00:00+1100"], ["2025-11-05T09:59:00+1100", "2025-11-05T21:58:00+1100"], ["2025-11-11T06:31:00+1100", "2025-11-11T15:08:00+1100"], ["2025-11-12T06:31:00+1100", "2025-11-12T12:20:00+1100"], ["2025-11-13T06:35:00+1100", "2025-11-13T15:10:00+1100"], ["2025-11-14T06:36:00+1100", "2025-11-14T15:21:00+1100"], ["2025-11-17T14:33:00+1100", "2025-11-17T23:01:00+1100"], ["2025-11-18T14:30:00+1100", "2025-11-18T22:59:00+1100"], ["2025-11-19T14:33:00+1100", "2025-11-19T22:59:00+1100"], ["2025-11-21T08:51:00+1100", "2025-11-21T21:07:00+1100"], ["2025-11-24T06:39:00+1100", "2025-11-24T18:59:00+1100"], ["2025-11-25T06:29:00+1100", "2025-11-25T15:10:00+1100"], ["2025-11-26T06:35:00+1100", "2025-11-26T15:03:00+1100"], ["2025-11-27T06:38:00+1100", "2025-11-27T15:04:00+1100"], ["2025-11-28T06:32:00+1100", "2025-11-28T18:57:00+1100"], ["2025-12-01T14:33:00+1100", "2025-12-01T23:06:00+1100"], ["2025-12-02T14:30:00+1100", "2025-12-02T23:00:00+1100"], ["2025-12-04T14:33:00+1100", "2025-12-04T23:03:00+1100"], ["2025-12-05T14:25:00+1100", "2025-12-05T21:17:00+1100"], ["2025-12-08T06:35:00+1100", "2025-12-08T19:12:00+1100"], ["2025-12-09T06:31:00+1100", "2025-12-09T18:58:00+1100"], ["2025-12-10T06:33:00+1100", "2025-12-10T14:30:00+1100"], ["2025-12-11T06:31:00+1100", "2025-12-11T15:25:00+1100"], ["2025-12-12T06:34:00+1100", "2025-12-12T18:59:00+1100"], ["2025-12-16T14:26:00+1100", "2025-12-16T23:03:00+1100"], ["2025-12-17T14:28:00+1100", "2025-12-17T22:56:00+1100"], ["2025-12-18T08:51:00+1100", "2025-12-18T21:03:00+1100"], ["2025-12-19T14:36:00+1100", "2025-12-19T22:05:00+1100"], ["2025-12-22T06:30:00+1100", "2025-12-22T18:56:00+1100"], ["2025-12-23T06:33:00+1100", "2025-12-23T18:57:00+1100"], ["2025-12-24T06:33:00+1100", "2025-12-24T13:18:00+1100"], ["2026-01-07T06:34:00+1100", "2026-01-07T15:03:00+1100"], ["2026-01-08T06:30:00+1100", "2026-01-08T15:01:00+1100"], ["2026-01-12T12:56:00+1100", "2026-01-12T23:00:00+1100"], ["2026-01-13T09:02:00+1100", "2026-01-13T21:04:00+1100"], ["2026-01-14T14:31:00+1100", "2026-01-14T23:00:00+1100"], ["2026-01-15T14:28:00+1100", "2026-01-15T22:56:00+1100"], ["2026-01-16T14:26:00+1100", "2026-01-16T21:04:00+1100"], ["2026-01-19T06:33:00+1100", "2026-01-19T15:22:00+1100"], ["2026-01-20T06:32:00+1100", "2026-01-20T15:01:00+1100"], ["2026-01-28T14:31:00+1100", "2026-01-28T22:58:00+1100"], ["2026-01-29T14:29:00+1100", "2026-01-29T23:01:00+1100"], ["2026-01-30T08:46:00+1100", "2026-01-30T21:00:00+1100"], ["2026-02-05T06:27:00+1100", "2026-02-05T19:03:00+1100"], ["2026-02-06T06:32:00+1100", "2026-02-06T18:59:00+1100"], ["2026-02-09T08:45:00+1100", "2026-02-09T21:01:00+1100"], ["2026-02-10T14:33:00+1100", "2026-02-10T22:58:00+1100"], ["2026-02-11T14:25:00+1100", "2026-02-11T22:59:00+1100"], ["2026-02-12T08:44:00+1100", "2026-02-12T21:02:00+1100"], ["2026-02-13T08:48:00+1100", "2026-02-13T21:03:00+1100"], ["2026-02-16T06:28:00+1100", "2026-02-16T15:14:00+1100"], ["2026-02-17T06:32:00+1100", "2026-02-17T15:27:00+1100"], ["2026-02-18T04:57:00+1100", "2026-02-18T15:36:00+1100"], ["2026-02-19T06:36:00+1100", "2026-02-19T19:03:00+1100"], ["2026-02-20T04:52:00+1100", "2026-02-20T15:24:00+1100"], ["2026-02-23T08:50:00+1100", "2026-02-23T21:00:00+1100"], ["2026-02-24T08:45:00+1100", "2026-02-24T20:59:00+1100"], ["2026-02-25T14:27:00+1100", "2026-02-25T23:00:00+1100"], ["2026-02-26T08:51:00+1100", "2026-02-26T21:01:00+1100"], ["2026-02-27T14:33:00+1100", "2026-02-27T22:55:00+1100"], ["2026-03-02T06:30:00+1100", "2026-03-02T13:56:00+1100"], ["2026-03-03T06:30:00+1100", "2026-03-03T18:56:00+1100"], ["2026-03-04T06:37:00+1100", "2026-03-04T15:12:00+1100"], ["2026-03-05T05:25:00+1100", "2026-03-05T15:28:00+1100"], ["2026-03-06T06:31:00+1100", "2026-03-06T18:55:00+1100"], ["2026-03-08T11:43:00+1100", "2026-03-08T19:06:00+1100"], ["2026-03-09T14:27:00+1100", "2026-03-09T22:57:00+1100"], ["2026-03-10T14:05:00+1100", "2026-03-10T22:58:00+1100"], ["2026-03-11T08:50:00+1100", "2026-03-11T20:58:00+1100"], ["2026-03-12T14:33:00+1100", "2026-03-12T22:57:00+1100"], ["2026-03-13T14:26:00+1100", "2026-03-13T21:47:00+1100"], ["2026-03-16T06:38:00+1100", "2026-03-16T18:58:00+1100"], ["2026-03-17T06:30:00+1100", "2026-03-17T15:12:00+1100"], ["2026-03-19T06:34:00+1100", "2026-03-19T15:10:00+1100"], ["2026-03-20T06:33:00+1100", "2026-03-20T18:58:00+1100"], ["2026-04-01T06:31:00+1100", "2026-04-01T18:57:00+1100"], ["2026-04-02T04:47:00+1100", "2026-04-02T10:54:00+1100"], ["2026-04-07T14:25:00+1000", "2026-04-07T22:30:00+1000"], ["2026-04-08T08:49:00+1000", "2026-04-08T20:56:00+1000"], ["2026-04-09T14:29:00+1000", "2026-04-09T19:11:00+1000"], ["2026-04-15T06:39:00+1000", "2026-04-15T18:57:00+1000"], ["2026-04-16T06:35:00+1000", "2026-04-16T19:04:00+1000"], ["2026-04-17T06:43:00+1000", "2026-04-17T18:58:00+1000"], ["2026-04-19T12:52:00+1000", "2026-04-19T19:01:00+1000"], ["2026-04-27T06:26:00+1000", "2026-04-27T18:58:00+1000"], ["2026-04-28T06:37:00+1000", "2026-04-28T15:02:00+1000"], ["2026-04-29T06:31:00+1000", "2026-04-29T18:55:00+1000"], ["2026-04-30T06:32:00+1000", "2026-04-30T15:21:00+1000"], ["2026-05-01T06:36:00+1000", "2026-05-01T18:58:00+1000"], ["2026-05-03T13:50:00+1000", "2026-05-03T19:09:00+1000"], ["2026-05-04T09:23:00+1000", "2026-05-04T21:31:00+1000"], ["2026-05-05T14:25:00+1000", "2026-05-05T23:01:00+1000"], ["2026-05-06T08:52:00+1000", "2026-05-06T21:02:00+1000"], ["2026-05-07T12:49:00+1000", "2026-05-07T21:04:00+1000"], ["2026-05-08T14:10:00+1000", "2026-05-08T20:57:00+1000"], ["2026-05-11T06:30:00+1000", "2026-05-11T18:55:00+1000"], ["2026-05-12T06:31:00+1000", "2026-05-12T15:15:00+1000"], ["2026-05-13T05:59:00+1000", "2026-05-13T17:55:00+1000"], ["2026-05-14T06:26:00+1000", "2026-05-14T15:12:00+1000"], ["2026-05-15T06:39:00+1000", "2026-05-15T19:01:00+1000"], ["2026-05-18T08:43:00+1000", "2026-05-18T20:56:00+1000"], ["2026-05-19T08:41:00+1000", "2026-05-19T20:59:00+1000"], ["2026-05-20T14:34:00+1000", "2026-05-20T22:57:00+1000"], ["2026-05-21T08:48:00+1000", "2026-05-21T21:05:00+1000"], ["2026-05-25T06:29:00+1000", "2026-05-25T18:55:00+1000"], ["2026-05-26T06:35:00+1000", "2026-05-26T15:04:00+1000"], ["2026-05-27T06:26:00+1000", "2026-05-27T15:08:00+1000"], ["2026-05-28T06:30:00+1000", "2026-05-28T18:59:00+1000"], ["2026-05-29T06:31:00+1000", "2026-05-29T15:01:00+1000"], ["2026-06-01T12:23:00+1000", "2026-06-01T22:58:00+1000"], ["2026-06-02T14:27:00+1000", "2026-06-02T20:56:00+1000"], ["2026-06-03T08:53:00+1000", "2026-06-03T20:57:00+1000"], ["2026-06-09T06:48:00+1000", "2026-06-09T14:56:00+1000"], ["2026-06-10T06:32:00+1000", "2026-06-10T15:03:00+1000"], ["2026-06-11T06:37:00+1000", "2026-06-11T18:56:00+1000"], ["2026-06-12T06:32:00+1000", "2026-06-12T18:59:00+1000"], ["2026-06-15T08:46:00+1000", "2026-06-15T13:28:00+1000"], ["2026-06-15T15:13:00+1000", "2026-06-15T21:05:00+1000"], ["2026-06-16T14:28:00+1000", "2026-06-16T22:58:00+1000"], ["2026-06-17T08:45:00+1000", "2026-06-17T21:00:00+1000"]];
+function fmt(h) {
+  return "".concat(Math.floor(h), "h ").concat(Math.round(h % 1 * 60), "m");
+}
+function fmtDate(d) {
+  return d.toLocaleDateString("en-AU", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+function byMonth(visits) {
+  var m = {};
+  visits.forEach(function (v) {
+    if (!m[v.ym]) m[v.ym] = {
+      label: v.month,
+      ym: v.ym,
+      otPay: 0,
+      otH: 0
+    };
+    m[v.ym].otPay += v.otPay;
+    m[v.ym].otH += v.otH;
+  });
+  return Object.values(m).sort(function (a, b) {
+    return a.ym.localeCompare(b.ym);
+  });
+}
+
+// Use Anthropic API to fetch new calendar events since a date
+function fetchNewShiftsFromCalendar(_x) {
+  return _fetchNewShiftsFromCalendar.apply(this, arguments);
+}
+function _fetchNewShiftsFromCalendar() {
+  _fetchNewShiftsFromCalendar = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(sinceISO) {
+    var prompt, res, data, text, match;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.n) {
+        case 0:
+          prompt = "You have access to the user's iOS Calendar. Search for calendar events with titles containing \"entered work\" or \"exited work\" (or \"You entered work\" / \"You exited work\") from ".concat(sinceISO, " to today. \n\nReturn ONLY a JSON array of [arrival_iso, departure_iso] pairs where each pair is an enter/exit match. Pair each \"entered\" event with the next \"exited\" event. Use the event start_time values as ISO strings. Skip pairs where duration is under 30 minutes or over 20 hours.\n\nReturn format (no explanation, just the array):\n[[\"2026-06-20T06:30:00+1000\",\"2026-06-20T15:00:00+1000\"],...]\n\nIf no new shifts found, return: []");
+          _context3.n = 1;
+          return fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              model: "claude-sonnet-4-6",
+              max_tokens: 2000,
+              system: "You are a calendar data extraction tool. When asked to find calendar events, use the get_calendar_events tool and return ONLY the requested JSON with no explanation.",
+              messages: [{
+                role: "user",
+                content: prompt
+              }]
+            })
+          });
+        case 1:
+          res = _context3.v;
+          _context3.n = 2;
+          return res.json();
+        case 2:
+          data = _context3.v;
+          if (!data.error) {
+            _context3.n = 3;
+            break;
+          }
+          throw new Error(data.error.message);
+        case 3:
+          text = (data.content || []).filter(function (b) {
+            return b.type === "text";
+          }).map(function (b) {
+            return b.text;
+          }).join("");
+          match = text.match(/\[[\s\S]*\]/);
+          if (match) {
+            _context3.n = 4;
+            break;
+          }
+          return _context3.a(2, []);
+        case 4:
+          return _context3.a(2, JSON.parse(match[0]));
+      }
+    }, _callee3);
+  }));
+  return _fetchNewShiftsFromCalendar.apply(this, arguments);
+}
+function App() {
+  var _useState = useState("dashboard"),
+    _useState2 = _slicedToArray(_useState, 2),
+    view = _useState2[0],
+    setView = _useState2[1];
+  var _useState3 = useState("2026"),
+    _useState4 = _slicedToArray(_useState3, 2),
+    filter = _useState4[0],
+    setFilter = _useState4[1];
+  var _useState5 = useState([]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    extraPairs = _useState6[0],
+    setExtraPairs = _useState6[1];
+  var _useState7 = useState(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    syncing = _useState8[0],
+    setSyncing = _useState8[1];
+  var _useState9 = useState(""),
+    _useState0 = _slicedToArray(_useState9, 2),
+    syncMsg = _useState0[0],
+    setSyncMsg = _useState0[1];
+  var _useState1 = useState("18 Jun 2026"),
+    _useState10 = _slicedToArray(_useState1, 2),
+    lastSync = _useState10[0],
+    setLastSync = _useState10[1];
+  useEffect(function () {
+    _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var saved, ls, _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            _context.p = 0;
+            _context.n = 1;
+            return window.storage.get("ot_extra_pairs");
+          case 1:
+            saved = _context.v;
+            if (saved !== null && saved !== void 0 && saved.value) setExtraPairs(JSON.parse(saved.value));
+            _context.n = 2;
+            return window.storage.get("ot_last_sync");
+          case 2:
+            ls = _context.v;
+            if (ls !== null && ls !== void 0 && ls.value) setLastSync(ls.value);
+            _context.n = 4;
+            break;
+          case 3:
+            _context.p = 3;
+            _t = _context.v;
+          case 4:
+            return _context.a(2);
+        }
+      }, _callee, null, [[0, 3]]);
+    }))();
+  }, []);
+  var allVisits = useMemo(function () {
+    return [].concat(_toConsumableArray(BASE_PAIRS.map(function (_ref2) {
+      var _ref3 = _slicedToArray(_ref2, 2),
+        a = _ref3[0],
+        b = _ref3[1];
+      return makeVisit(a, b);
+    }).filter(Boolean)), _toConsumableArray(extraPairs.map(function (_ref4) {
+      var _ref5 = _slicedToArray(_ref4, 2),
+        a = _ref5[0],
+        b = _ref5[1];
+      return makeVisit(a, b);
+    }).filter(Boolean)));
+  }, [extraPairs]);
+
+  // Latest shift date we have
+  var latestDate = useMemo(function () {
+    if (!allVisits.length) return new Date("2026-06-17");
+    return allVisits.reduce(function (max, v) {
+      return v.arrival > max ? v.arrival : max;
+    }, allVisits[0].arrival);
+  }, [allVisits]);
+  var handleRefresh = /*#__PURE__*/function () {
+    var _handleRefresh = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+      var sinceISO, newPairs, combined, today, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            setSyncing(true);
+            setSyncMsg("");
+            _context2.p = 1;
+            sinceISO = latestDate.toISOString().slice(0, 10);
+            _context2.n = 2;
+            return fetchNewShiftsFromCalendar(sinceISO);
+          case 2:
+            newPairs = _context2.v;
+            if (newPairs.length) {
+              _context2.n = 3;
+              break;
+            }
+            setSyncMsg("✓ Already up to date");
+            _context2.n = 6;
+            break;
+          case 3:
+            combined = [].concat(_toConsumableArray(extraPairs), _toConsumableArray(newPairs));
+            setExtraPairs(combined);
+            today = new Date().toLocaleDateString("en-AU", {
+              day: "numeric",
+              month: "short",
+              year: "numeric"
+            });
+            setLastSync(today);
+            _context2.n = 4;
+            return window.storage.set("ot_extra_pairs", JSON.stringify(combined));
+          case 4:
+            _context2.n = 5;
+            return window.storage.set("ot_last_sync", today);
+          case 5:
+            setSyncMsg("\u2713 Added ".concat(newPairs.length, " new shift").concat(newPairs.length !== 1 ? "s" : ""));
+          case 6:
+            _context2.n = 8;
+            break;
+          case 7:
+            _context2.p = 7;
+            _t2 = _context2.v;
+            setSyncMsg("\u26A0 ".concat(_t2.message));
+          case 8:
+            _context2.p = 8;
+            setSyncing(false);
+            return _context2.f(8);
+          case 9:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[1, 7, 8, 9]]);
+    }));
+    function handleRefresh() {
+      return _handleRefresh.apply(this, arguments);
+    }
+    return handleRefresh;
+  }();
+  var FYS = _toConsumableArray(new Set(allVisits.map(function (v) {
+    return v.fy;
+  }))).sort();
+  var filtered = filter === "all" ? allVisits : allVisits.filter(function (v) {
+    return v.fy === parseInt(filter);
+  });
+  var totalOTPay = filtered.reduce(function (s, v) {
+    return s + v.otPay;
+  }, 0);
+  var totalOTH = filtered.reduce(function (s, v) {
+    return s + v.otH;
+  }, 0);
+  var totalH = filtered.reduce(function (s, v) {
+    return s + v.dur;
+  }, 0);
+  var otCount = filtered.filter(function (v) {
+    return v.isOT;
+  }).length;
+  var wkndCount = filtered.filter(function (v) {
+    return v.weekend;
+  }).length;
+  var longestShift = filtered.reduce(function (max, v) {
+    return v.dur > max ? v.dur : max;
+  }, 0);
+  var months = byMonth(filtered);
+  var bestMonth = months.reduce(function (b, m) {
+    return m.otPay > b.otPay ? m : b;
+  }, {
+    label: "-",
+    otPay: 0
+  });
+  var recent = _toConsumableArray(filtered).reverse();
+  return /*#__PURE__*/_jsxDEV("div", {
+    style: s.page,
+    children: [/*#__PURE__*/_jsxDEV("div", {
+      style: s.header,
+      children: [/*#__PURE__*/_jsxDEV("div", {
+        style: s.hl,
+        children: [/*#__PURE__*/_jsxDEV("span", {
+          children: "\u23F1"
+        }, void 0, false), /*#__PURE__*/_jsxDEV("span", {
+          style: s.logo,
+          children: "OT Tracker"
+        }, void 0, false)]
+      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
+        style: s.hr,
+        children: [/*#__PURE__*/_jsxDEV("button", {
+          style: s.tab(view === "dashboard"),
+          onClick: function onClick() {
+            return setView("dashboard");
+          },
+          children: "Dashboard"
+        }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
+          style: s.tab(view === "history"),
+          onClick: function onClick() {
+            return setView("history");
+          },
+          children: "History"
+        }, void 0, false), /*#__PURE__*/_jsxDEV("button", {
+          style: s.refreshBtn,
+          onClick: handleRefresh,
+          disabled: syncing,
+          title: "Sync new shifts from calendar",
+          children: syncing ? "…" : "↻"
+        }, void 0, false)]
+      }, void 0, true)]
+    }, void 0, true), syncMsg && /*#__PURE__*/_jsxDEV("div", {
+      style: _objectSpread(_objectSpread({}, s.syncBanner), {}, {
+        color: syncMsg.startsWith("⚠") ? "#fca5a5" : "#34d399"
+      }),
+      children: [syncMsg, " \xB7 Last sync: ", lastSync, " \xB7 ", allVisits.length, " shifts total"]
+    }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
+      style: s.filterRow,
+      children: [[["all", "All time"]].concat(_toConsumableArray(FYS.map(function (f) {
+        return [String(f), "FY ".concat(f - 1, "\u2013").concat(String(f).slice(2))];
+      }))).map(function (_ref6) {
+        var _ref7 = _slicedToArray(_ref6, 2),
+          f = _ref7[0],
+          label = _ref7[1];
+        return /*#__PURE__*/_jsxDEV("button", {
+          style: s.filterBtn(filter === f),
+          onClick: function onClick() {
+            return setFilter(f);
+          },
+          children: label
+        }, f, false);
+      }), /*#__PURE__*/_jsxDEV("span", {
+        style: s.filterCount,
+        children: [filtered.length, " shifts"]
+      }, void 0, true)]
+    }, void 0, true), view === "dashboard" && /*#__PURE__*/_jsxDEV("div", {
+      style: s.content,
+      children: [/*#__PURE__*/_jsxDEV("div", {
+        style: s.grid,
+        children: [/*#__PURE__*/_jsxDEV(Card, {
+          label: "OT pay earned",
+          value: "$".concat(totalOTPay.toFixed(2)),
+          accent: "#10b981"
+        }, void 0, false), /*#__PURE__*/_jsxDEV(Card, {
+          label: "Total OT hours",
+          value: fmt(totalOTH),
+          accent: "#f97316"
+        }, void 0, false), /*#__PURE__*/_jsxDEV(Card, {
+          label: "OT shifts",
+          value: "".concat(otCount),
+          accent: "#6366f1"
+        }, void 0, false), /*#__PURE__*/_jsxDEV(Card, {
+          label: "Weekend shifts",
+          value: "".concat(wkndCount),
+          accent: "#ec4899"
+        }, void 0, false), /*#__PURE__*/_jsxDEV(Card, {
+          label: "Longest shift",
+          value: fmt(longestShift),
+          accent: "#0ea5e9"
+        }, void 0, false), /*#__PURE__*/_jsxDEV(Card, {
+          label: "Best OT month",
+          value: bestMonth.label,
+          accent: "#a855f7"
+        }, void 0, false)]
+      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
+        style: s.rateCard,
+        children: [/*#__PURE__*/_jsxDEV("div", {
+          style: s.rateTitle,
+          children: "Pay rates"
+        }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
+          style: s.rateGrid,
+          children: [/*#__PURE__*/_jsxDEV(RateItem, {
+            label: "Base/hr",
+            val: "$".concat(BASE_RATE.toFixed(2))
+          }, void 0, false), /*#__PURE__*/_jsxDEV(RateItem, {
+            label: "Weekday OT 1st 2hrs (1.5\xD7)",
+            val: "$".concat(T1_5.toFixed(2)),
+            color: "#fb923c"
+          }, void 0, false), /*#__PURE__*/_jsxDEV(RateItem, {
+            label: "Weekday OT after 2hrs (2\xD7)",
+            val: "$".concat(T2.toFixed(2)),
+            color: "#f97316"
+          }, void 0, false), /*#__PURE__*/_jsxDEV(RateItem, {
+            label: "Weekend 1st 2hrs (1.5\xD7)",
+            val: "$".concat(T1_5.toFixed(2)),
+            color: "#f472b6"
+          }, void 0, false), /*#__PURE__*/_jsxDEV(RateItem, {
+            label: "Weekend after 2hrs (2\xD7)",
+            val: "$".concat(T2.toFixed(2)),
+            color: "#ec4899"
+          }, void 0, false)]
+        }, void 0, true)]
+      }, void 0, true), months.length > 0 && /*#__PURE__*/_jsxDEV("div", {
+        style: s.chart,
+        children: [/*#__PURE__*/_jsxDEV("div", {
+          style: s.chartLabel,
+          children: "OT pay by month"
+        }, void 0, false), /*#__PURE__*/_jsxDEV(ResponsiveContainer, {
+          width: "100%",
+          height: 160,
+          children: /*#__PURE__*/_jsxDEV(BarChart, {
+            data: months,
+            children: [/*#__PURE__*/_jsxDEV(XAxis, {
+              dataKey: "label",
+              tick: {
+                fontSize: 10,
+                fill: "#64748b"
+              },
+              axisLine: false,
+              tickLine: false
+            }, void 0, false), /*#__PURE__*/_jsxDEV(YAxis, {
+              tick: {
+                fontSize: 10,
+                fill: "#64748b"
+              },
+              axisLine: false,
+              tickLine: false,
+              width: 48,
+              tickFormatter: function tickFormatter(v) {
+                return "$".concat(Math.round(v / 100) * 100);
+              }
+            }, void 0, false), /*#__PURE__*/_jsxDEV(Tooltip, {
+              contentStyle: {
+                background: "#1e293b",
+                border: "none",
+                borderRadius: 8,
+                fontSize: 12
+              },
+              formatter: function formatter(v) {
+                return ["$".concat(v.toFixed(2)), "OT Pay"];
+              }
+            }, void 0, false), /*#__PURE__*/_jsxDEV(Bar, {
+              dataKey: "otPay",
+              fill: "#f97316",
+              radius: [4, 4, 0, 0]
+            }, void 0, false)]
+          }, void 0, true)
+        }, void 0, false)]
+      }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
+        style: s.secTitle,
+        children: "Recent shifts"
+      }, void 0, false), recent.slice(0, 5).map(function (v, i) {
+        return /*#__PURE__*/_jsxDEV(ShiftRow, {
+          v: v
+        }, i, false);
+      })]
+    }, void 0, true), view === "history" && /*#__PURE__*/_jsxDEV("div", {
+      style: s.content,
+      children: [/*#__PURE__*/_jsxDEV("div", {
+        style: s.secTitle,
+        children: ["All shifts (", filtered.length, ")"]
+      }, void 0, true), recent.map(function (v, i) {
+        return /*#__PURE__*/_jsxDEV(ShiftRow, {
+          v: v
+        }, i, false);
+      })]
+    }, void 0, true)]
+  }, void 0, true);
+}
+function Card(_ref8) {
+  var label = _ref8.label,
+    value = _ref8.value,
+    accent = _ref8.accent;
+  return /*#__PURE__*/_jsxDEV("div", {
+    style: s.card,
+    children: [/*#__PURE__*/_jsxDEV("div", {
+      style: _objectSpread(_objectSpread({}, s.accent), {}, {
+        background: accent
+      })
+    }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
+      style: s.cardVal,
+      children: value
+    }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
+      style: s.cardLabel,
+      children: label
+    }, void 0, false)]
+  }, void 0, true);
+}
+function RateItem(_ref9) {
+  var label = _ref9.label,
+    val = _ref9.val,
+    color = _ref9.color;
+  return /*#__PURE__*/_jsxDEV("div", {
+    style: s.rateItem,
+    children: [/*#__PURE__*/_jsxDEV("span", {
+      style: _objectSpread(_objectSpread({}, s.rateVal), {}, {
+        color: color || "#f1f5f9"
+      }),
+      children: val
+    }, void 0, false), /*#__PURE__*/_jsxDEV("span", {
+      style: s.rateLbl,
+      children: label
+    }, void 0, false)]
+  }, void 0, true);
+}
+function ShiftRow(_ref0) {
+  var v = _ref0.v;
+  var t15 = Math.min(v.otH, 2),
+    t2 = Math.max(0, v.otH - 2);
+  var bc = v.weekend ? "#ec4899" : v.isOT ? "#f97316" : "transparent";
+  return /*#__PURE__*/_jsxDEV("div", {
+    style: _objectSpread(_objectSpread({}, s.row), {}, {
+      borderLeft: "3px solid ".concat(bc)
+    }),
+    children: [/*#__PURE__*/_jsxDEV("div", {
+      children: [/*#__PURE__*/_jsxDEV("div", {
+        style: s.rowDate,
+        children: fmtDate(v.arrival)
+      }, void 0, false), /*#__PURE__*/_jsxDEV("div", {
+        style: s.rowMeta,
+        children: [v.shift, " \xB7 ", v.arrival.toLocaleTimeString("en-AU", {
+          hour: "2-digit",
+          minute: "2-digit"
+        }), " \u2013 ", v.departure.toLocaleTimeString("en-AU", {
+          hour: "2-digit",
+          minute: "2-digit"
+        })]
+      }, void 0, true), v.isOT && /*#__PURE__*/_jsxDEV("div", {
+        style: s.tags,
+        children: [t15 > 0 && /*#__PURE__*/_jsxDEV("span", {
+          style: v.weekend ? s.tw15 : s.t15,
+          children: [fmt(t15), " @ 1.5\xD7"]
+        }, void 0, true), t2 > 0 && /*#__PURE__*/_jsxDEV("span", {
+          style: v.weekend ? s.tw2 : s.t2,
+          children: [fmt(t2), " @ 2\xD7"]
+        }, void 0, true)]
+      }, void 0, true)]
+    }, void 0, true), /*#__PURE__*/_jsxDEV("div", {
+      style: {
+        textAlign: "right"
+      },
+      children: [/*#__PURE__*/_jsxDEV("div", {
+        style: s.rowDur,
+        children: fmt(v.dur)
+      }, void 0, false), v.isOT && /*#__PURE__*/_jsxDEV("div", {
+        style: _objectSpread(_objectSpread({}, s.otPay), {}, {
+          color: v.weekend ? "#f472b6" : "#10b981"
+        }),
+        children: ["+$", v.otPay.toFixed(2)]
+      }, void 0, true)]
+    }, void 0, true)]
+  }, void 0, true);
+}
+var s = {
+  page: {
+    minHeight: "100vh",
+    background: "#0f172a",
+    color: "#f1f5f9",
+    fontFamily: "'Inter',system-ui,sans-serif",
+    paddingBottom: 40
+  },
+  header: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "14px 16px",
+    borderBottom: "1px solid #1e293b",
+    position: "sticky",
+    top: 0,
+    background: "#0f172a",
+    zIndex: 10
+  },
+  hl: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8
+  },
+  hr: {
+    display: "flex",
+    alignItems: "center",
+    gap: 6
+  },
+  logo: {
+    fontSize: 18,
+    fontWeight: 700,
+    color: "#f97316"
+  },
+  tab: function tab(a) {
+    return {
+      background: a ? "#1e293b" : "transparent",
+      border: "none",
+      color: a ? "#f97316" : "#64748b",
+      borderRadius: 6,
+      padding: "5px 10px",
+      fontSize: 12,
+      fontWeight: a ? 600 : 400,
+      cursor: "pointer"
+    };
+  },
+  refreshBtn: {
+    background: "#1e293b",
+    border: "none",
+    color: "#94a3b8",
+    borderRadius: 6,
+    padding: "5px 10px",
+    fontSize: 15,
+    cursor: "pointer"
+  },
+  syncBanner: {
+    padding: "8px 16px",
+    fontSize: 12,
+    borderBottom: "1px solid #1e293b",
+    background: "#0f2820"
+  },
+  filterRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: 6,
+    padding: "10px 16px",
+    borderBottom: "1px solid #1e293b",
+    flexWrap: "wrap"
+  },
+  filterBtn: function filterBtn(a) {
+    return {
+      background: a ? "#1e293b" : "transparent",
+      border: "1px solid ".concat(a ? "#f97316" : "#334155"),
+      color: a ? "#f97316" : "#64748b",
+      borderRadius: 6,
+      padding: "4px 10px",
+      fontSize: 11,
+      cursor: "pointer"
+    };
+  },
+  filterCount: {
+    fontSize: 11,
+    color: "#64748b",
+    marginLeft: "auto"
+  },
+  content: {
+    maxWidth: 600,
+    margin: "0 auto",
+    padding: "16px"
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 10,
+    marginBottom: 10
+  },
+  card: {
+    background: "#1e293b",
+    borderRadius: 10,
+    padding: 14,
+    position: "relative",
+    overflow: "hidden"
+  },
+  accent: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: "100%",
+    height: 3,
+    borderRadius: "10px 10px 0 0"
+  },
+  cardVal: {
+    fontSize: 20,
+    fontWeight: 700,
+    marginTop: 6,
+    letterSpacing: "-0.5px"
+  },
+  cardLabel: {
+    fontSize: 10,
+    color: "#64748b",
+    marginTop: 3,
+    textTransform: "uppercase",
+    letterSpacing: "0.5px"
+  },
+  rateCard: {
+    background: "#1e293b",
+    borderRadius: 10,
+    padding: "12px 14px",
+    marginBottom: 10
+  },
+  rateTitle: {
+    fontSize: 11,
+    fontWeight: 600,
+    color: "#64748b",
+    marginBottom: 8,
+    textTransform: "uppercase",
+    letterSpacing: "0.5px"
+  },
+  rateGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 6
+  },
+  rateItem: {
+    display: "flex",
+    flexDirection: "column"
+  },
+  rateVal: {
+    fontSize: 13,
+    fontWeight: 700
+  },
+  rateLbl: {
+    fontSize: 10,
+    color: "#64748b",
+    marginTop: 1
+  },
+  chart: {
+    background: "#1e293b",
+    borderRadius: 10,
+    padding: 14,
+    marginBottom: 16
+  },
+  chartLabel: {
+    fontSize: 11,
+    fontWeight: 600,
+    color: "#64748b",
+    marginBottom: 10,
+    textTransform: "uppercase",
+    letterSpacing: "0.5px"
+  },
+  secTitle: {
+    fontSize: 11,
+    fontWeight: 600,
+    color: "#64748b",
+    textTransform: "uppercase",
+    letterSpacing: "0.8px",
+    marginBottom: 8
+  },
+  row: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    background: "#1e293b",
+    borderRadius: 8,
+    padding: "11px 13px",
+    marginBottom: 7
+  },
+  rowDate: {
+    fontSize: 13,
+    fontWeight: 600
+  },
+  rowMeta: {
+    fontSize: 11,
+    color: "#64748b",
+    marginTop: 2
+  },
+  tags: {
+    display: "flex",
+    gap: 5,
+    marginTop: 4
+  },
+  t15: {
+    fontSize: 10,
+    background: "#431407",
+    color: "#fb923c",
+    borderRadius: 4,
+    padding: "2px 5px"
+  },
+  t2: {
+    fontSize: 10,
+    background: "#431407",
+    color: "#f97316",
+    borderRadius: 4,
+    padding: "2px 5px",
+    fontWeight: 700
+  },
+  tw15: {
+    fontSize: 10,
+    background: "#4a0d2e",
+    color: "#f472b6",
+    borderRadius: 4,
+    padding: "2px 5px"
+  },
+  tw2: {
+    fontSize: 10,
+    background: "#4a0d2e",
+    color: "#ec4899",
+    borderRadius: 4,
+    padding: "2px 5px",
+    fontWeight: 700
+  },
+  rowDur: {
+    fontSize: 13,
+    fontWeight: 600
+  },
+  otPay: {
+    fontSize: 12,
+    fontWeight: 700,
+    marginTop: 2
+  }
+};
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
